@@ -452,9 +452,58 @@
                 </div>
 
                 <div class="p-5 sm:p-7 space-y-5">
+                    <!-- Akses Cepat 2 Backup Plan Pengumuman Rapor (Biru & Hijau Berdampingan) -->
+                    <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+                        <span class="text-xs font-bold text-slate-600 dark:text-slate-300">
+                            🛡️ Jaga-jaga (Jika diminta umumkan pembagian rapor):
+                        </span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="openRaporModal('kelas')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition active:scale-95">
+                                <span>📢</span>
+                                <span>Backup 1: Di Kelas</span>
+                            </button>
+                            <button type="button" onclick="openRaporModal('ruang')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition active:scale-95">
+                                <span>🏫</span>
+                                <span>Backup 2: Di Ruang 73-74</span>
+                            </button>
+                        </div>
+                    </div>
+
                     <p>
                         Bapak dan Ibu yang kami hormati, <strong>kita telah sampai di penghujung sesi hari ini.</strong>
                     </p>
+
+                    <!-- Opsional: Pengumuman Rapor Backup 1 (Di Ruang Kelas Masing-Masing) -->
+                    <div id="inline-rapor-kelas" class="hidden bg-blue-50 dark:bg-blue-950/40 border-l-4 border-blue-600 rounded-r-xl p-4 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-800 dark:text-blue-300">📢 Pengumuman Tambahan: Pembagian Rapor (Di Kelas)</span>
+                            <button type="button" onclick="setRaporMode('none')" class="text-xs font-semibold text-blue-700 dark:text-blue-300 hover:underline">Sembunyikan</button>
+                        </div>
+                        <p class="text-slate-800 dark:text-slate-100">
+                            Sebagai informasi tambahan, setelah sesi ini selesai, kegiatan akan dilanjutkan dengan <strong>pembagian rapor</strong> bersama <strong>Homeroom Teacher</strong> masing-masing kelas. Bapak dan Ibu dipersilakan menuju ruang kelas putra-putri masing-masing:
+                        </p>
+                        <ul class="space-y-1.5 pl-4 list-disc text-base text-slate-800 dark:text-slate-100">
+                            <li><strong>Kelas 9.1</strong> bersama <strong>Ms. Namira Mutmainah, S.Pd.</strong> di <span contenteditable="true" data-key="ruang_91" class="editable-field font-bold">[Ruang Kelas 9.1]</span>;</li>
+                            <li><strong>Kelas 9.2</strong> bersama <strong>Ms. Mona Rezki Aulia, S.Pd., Gr.</strong> di <span contenteditable="true" data-key="ruang_92" class="editable-field font-bold">[Ruang Kelas 9.2]</span>;</li>
+                            <li><strong>Kelas 9.3</strong> bersama <strong>Mr. Syahri Rahman, S.Pd., Gr.</strong> di <span contenteditable="true" data-key="ruang_93" class="editable-field font-bold">[Ruang Kelas 9.3]</span>.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Opsional: Pengumuman Rapor Backup 2 (Tetap di Ruang Sosialisasi 73-74) -->
+                    <div id="inline-rapor-ruang" class="hidden bg-emerald-50 dark:bg-emerald-950/40 border-l-4 border-emerald-600 rounded-r-xl p-4 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">🏫 Pengumuman Tambahan: Pembagian Rapor (Di Ruang 73-74)</span>
+                            <button type="button" onclick="setRaporMode('none')" class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:underline">Sembunyikan</button>
+                        </div>
+                        <p class="text-slate-800 dark:text-slate-100">
+                            Sebagai informasi tambahan, setelah sesi ini selesai, kegiatan akan dilanjutkan dengan <strong>pembagian rapor</strong> yang tetap dilaksanakan <strong>di ruangan ini (Ruang 73-74)</strong> bersama <strong>Homeroom Teacher</strong> masing-masing kelas. Bapak dan Ibu dipersilakan tetap berada di ruangan ini dan menyesuaikan dengan area masing-masing kelas:
+                        </p>
+                        <ul class="space-y-1.5 pl-4 list-disc text-base text-slate-800 dark:text-slate-100">
+                            <li><strong>Kelas 9.1</strong> bersama <strong>Ms. Namira Mutmainah, S.Pd.</strong> di <span contenteditable="true" data-key="area_91" class="editable-field font-bold">[Area / Meja 9.1]</span>;</li>
+                            <li><strong>Kelas 9.2</strong> bersama <strong>Ms. Mona Rezki Aulia, S.Pd., Gr.</strong> di <span contenteditable="true" data-key="area_92" class="editable-field font-bold">[Area / Meja 9.2]</span>;</li>
+                            <li><strong>Kelas 9.3</strong> bersama <strong>Mr. Syahri Rahman, S.Pd., Gr.</strong> di <span contenteditable="true" data-key="area_93" class="editable-field font-bold">[Area / Meja 9.3]</span>.</li>
+                        </ul>
+                    </div>
 
                     <p>
                         Mewakili keluarga besar <strong>Al Mazaya Islamic School</strong>, kami mengucapkan terima kasih yang sebesar-besarnya atas kehadiran, waktu, dan dukungan Bapak serta Ibu sekalian.
@@ -464,7 +513,46 @@
                         Saya, <strong>Mr. Taqwa Ridha</strong>, mohon maaf apabila terdapat kekurangan dalam memandu jalannya sesi hari ini.
                     </p>
 
-                    <div class="bg-emerald-50 dark:bg-emerald-950/50 rounded-xl p-4 border border-emerald-200 dark:border-emerald-800/60">
+                    <!-- Blok Pengumuman Pembagian Rapor (Info Fix & Bisa Di-toggle) -->
+                    <div id="raporInlineBlock" class="bg-blue-50/80 dark:bg-blue-950/40 rounded-xl p-4 sm:p-5 border border-blue-200 dark:border-blue-800/60 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-800 dark:text-blue-300">
+                                📢 Pengumuman Pembagian Rapor (Setelah Sesi Ini)
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="openRaporModal('fix')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition">
+                                    Perbesar (Popup)
+                                </button>
+                                <button type="button" onclick="openRaporModal('backup')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                                    Backup Plan
+                                </button>
+                            </div>
+                        </div>
+                        <p>
+                            Sebelum kita tutup, izin kami menyampaikan informasi terkait agenda <strong>Pembagian Rapor</strong> setelah sesi ini bersama <em>Homeroom Teacher</em> masing-masing kelas:
+                        </p>
+                        <ul class="space-y-1.5 pl-4 border-l-4 border-blue-500 list-none">
+                            <li>• <strong>Kelas 9.1</strong> bersama <strong>Ms. Namira Mutmainah, S.Pd.</strong>, bertempat di <span contenteditable="true" data-key="rapor_91" class="editable-field font-bold text-slate-900 dark:text-white">Ruang Kelas 9.1</span>;</li>
+                            <li>• <strong>Kelas 9.2</strong> bersama <strong>Ms. Mona Rezki Aulia, S.Pd., Gr.</strong>, bertempat di <span contenteditable="true" data-key="rapor_92" class="editable-field font-bold text-slate-900 dark:text-white">Area Ruang Kelas Bagian Depan (Ruang 7.3)</span>;</li>
+                            <li>• <strong>Kelas 9.3</strong> bersama <strong>Mr. Syahri Rahman, S.Pd., Gr.</strong>, bertempat di <span contenteditable="true" data-key="rapor_93" class="editable-field font-bold text-slate-900 dark:text-white">Area Ruang Kelas Bagian Belakang (Ruang 7.4)</span>.</li>
+                        </ul>
+                        <p class="text-sm sm:text-base">
+                            Bapak dan Ibu dipersilakan langsung menuju lokasi masing-masing setelah sesi ini berakhir.
+                        </p>
+                    </div>
+
+                    <!-- Tombol Toggle Tampilkan/Sembunyikan Pengumuman Rapor di Naskah -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none font-semibold">
+                            <input type="checkbox" id="toggleRaporInline" checked onchange="toggleRaporInScript(this.checked)" class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                            <span>Tampilkan pengumuman pembagian rapor di Sesi Penutup & Draf Word</span>
+                        </label>
+                    </div>
+
+                    <div class="bg-emerald-50 dark:bg-emerald-950/50 rounded-xl p-4 border border-emerald-200 dark:border-emerald-800/60 space-y-2">
+                        <p>
+                            Marilah kita tutup sesi hari ini dengan mengucapkan <strong>Hamdalah</strong> bersama-sama. <strong>Alhamdulillahirabbil ‘alamin.</strong>
+                        </p>
                         <p class="font-bold text-slate-900 dark:text-white">
                             Terima kasih sekali lagi, semoga aktivitas kita hari ini berjalan lancar.<br>
                             Wassalamu’alaikum warahmatullahi wabarakatuh.
@@ -498,6 +586,55 @@
                         </button>
                         <button type="button" onclick="setHumasPresenter('Mr. M. Amirrudin Hamid, M.Pd. & Ms. Wulan')" data-humas-btn="Mr. M. Amirrudin Hamid, M.Pd. & Ms. Wulan" class="humas-btn px-2.5 py-1 rounded-lg text-xs font-bold border bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition">
                             Keduanya
+                        </button>
+                    </div>
+                    <!-- Opsi Sertakan Pengumuman Rapor di Draf Word -->
+                    <label class="inline-flex items-center gap-2 mt-2.5 cursor-pointer select-none text-xs font-semibold text-emerald-900 dark:text-emerald-200">
+                        <input type="checkbox" id="toggleRaporWord" checked onchange="toggleRaporInScript(this.checked)" class="w-4 h-4 rounded border-emerald-400 text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+                        <span>Sertakan Pengumuman Pembagian Rapor (9.1, 9.2, 9.3) di Draf Word</span>
+                    </label>
+                </div>
+                </div>
+            </article>
+
+            </div>
+        </div>
+
+        <!-- ==================== TAMPILAN 2: MODE DRAF WORD ==================== -->
+        <div id="wordView" class="hidden space-y-5">
+            <!-- Panel Aksi Copy ke Word -->
+            <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-base font-bold text-emerald-900 dark:text-emerald-200 flex items-center gap-2">
+                        <span>📄</span> Draf Siap Copy-Paste ke Microsoft Word
+                    </h2>
+                    <p class="text-xs sm:text-sm text-emerald-800 dark:text-emerald-300 mt-1">
+                        Format bersih tanpa tombol panggung. Nama petugas yang Anda ubah di Mode Interaktif otomatis tersinkron ke sini.
+                    </p>
+                    <!-- Pilihan Cepat Pemateri Manajemen & Humas di Mode Word -->
+                    <div class="flex flex-wrap items-center gap-1.5 mt-3">
+                        <span class="text-xs font-bold text-emerald-900 dark:text-emerald-200 mr-1">Pemateri Manajemen & Humas:</span>
+                        <button type="button" onclick="setHumasPresenter('Mr. M. Amirrudin Hamid, M.Pd.')" data-humas-btn="Mr. M. Amirrudin Hamid, M.Pd." class="humas-btn px-2.5 py-1 rounded-lg text-xs font-bold border bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition">
+                            Mr. M. Amirrudin Hamid, M.Pd.
+                        </button>
+                        <button type="button" onclick="setHumasPresenter('Ms. Wulan')" data-humas-btn="Ms. Wulan" class="humas-btn px-2.5 py-1 rounded-lg text-xs font-bold border bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition">
+                            Ms. Wulan
+                        </button>
+                        <button type="button" onclick="setHumasPresenter('Mr. M. Amirrudin Hamid, M.Pd. & Ms. Wulan')" data-humas-btn="Mr. M. Amirrudin Hamid, M.Pd. & Ms. Wulan" class="humas-btn px-2.5 py-1 rounded-lg text-xs font-bold border bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition">
+                            Keduanya
+                        </button>
+                    </div>
+                    <!-- Pilihan Cepat Backup Pengumuman Rapor untuk Draf Word -->
+                    <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                        <span class="text-xs font-bold text-emerald-900 dark:text-emerald-200 mr-1">Pengumuman Rapor:</span>
+                        <button type="button" onclick="setRaporMode('none')" data-rapor-btn="none" class="rapor-mode-btn px-2.5 py-1 rounded-lg text-xs font-bold border bg-slate-800 text-white border-slate-800 transition">
+                            Tidak Disertakan
+                        </button>
+                        <button type="button" onclick="setRaporMode('kelas')" data-rapor-btn="kelas" class="rapor-mode-btn px-2.5 py-1 rounded-lg text-xs font-bold border bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800 hover:bg-blue-50 transition">
+                            📢 Di Kelas (Biru)
+                        </button>
+                        <button type="button" onclick="setRaporMode('ruang')" data-rapor-btn="ruang" class="rapor-mode-btn px-2.5 py-1 rounded-lg text-xs font-bold border bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800 hover:bg-emerald-50 transition">
+                            🏫 Di Ruang 73-74 (Hijau)
                         </button>
                     </div>
                 </div>
@@ -647,6 +784,22 @@
                     <p>
                         Saya, <strong>Mr. Taqwa Ridha</strong>, mohon maaf apabila terdapat kekurangan dalam memandu jalannya sesi hari ini.
                     </p>
+                    <div id="raporWordBlock" class="space-y-2">
+                        <p>
+                            Sebelum kita tutup, izin kami menyampaikan informasi terkait agenda <strong>Pembagian Rapor</strong> setelah sesi ini bersama <em>Homeroom Teacher</em> masing-masing kelas:
+                        </p>
+                        <ul class="list-disc list-inside pl-2 space-y-1">
+                            <li><strong>Kelas 9.1</strong> bersama <strong>Ms. Namira Mutmainah, S.Pd.</strong>, bertempat di <strong class="word-sync" data-sync="rapor_91">Ruang Kelas 9.1</strong>;</li>
+                            <li><strong>Kelas 9.2</strong> bersama <strong>Ms. Mona Rezki Aulia, S.Pd., Gr.</strong>, bertempat di <strong class="word-sync" data-sync="rapor_92">Area Ruang Kelas Bagian Depan (Ruang 7.3)</strong>;</li>
+                            <li><strong>Kelas 9.3</strong> bersama <strong>Mr. Syahri Rahman, S.Pd., Gr.</strong>, bertempat di <strong class="word-sync" data-sync="rapor_93">Area Ruang Kelas Bagian Belakang (Ruang 7.4)</strong>.</li>
+                        </ul>
+                        <p>
+                            Bapak dan Ibu dipersilakan langsung menuju lokasi masing-masing setelah sesi ini berakhir.
+                        </p>
+                    </div>
+                    <p>
+                        Marilah kita tutup sesi hari ini dengan mengucapkan <strong>Hamdalah</strong> bersama-sama. <strong>Alhamdulillahirabbil ‘alamin.</strong>
+                    </p>
                     <p>
                         Terima kasih sekali lagi, semoga aktivitas kita hari ini berjalan lancar.<br>
                         <strong>Wassalamu’alaikum warahmatullahi wabarakatuh.</strong>
@@ -656,23 +809,127 @@
         </div>
     </main>
 
+    <!-- Tombol Mengambang Akses Cepat: Pengumuman Rapor (Biru) & Backup Plan (Hijau) -->
+    <div class="fixed bottom-4 left-4 right-4 sm:right-auto z-40 flex flex-wrap items-center gap-2 pointer-events-none">
+        <button type="button" onclick="openRaporModal('fix')" class="pointer-events-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs sm:text-sm font-bold shadow-lg shadow-blue-600/30 transition">
+            <span>📢</span>
+            <span>Pengumuman Rapor (9.1 / 7.3 / 7.4)</span>
+        </button>
+        <button type="button" onclick="openRaporModal('backup')" class="pointer-events-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-600/30 transition">
+            <span>🏫</span>
+            <span>Backup Plan: Perubahan Ruang</span>
+        </button>
+    </div>
+
+    <!-- Jendela Tambahan 1 (Biru): Pengumuman Pembagian Rapor (Susunan Fix) -->
+    <div id="raporFixModal" onclick="if(event.target === this) closeRaporModal('fix')" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-blue-200 dark:border-blue-800 shadow-2xl overflow-hidden animate-fadeIn">
+            <div class="bg-blue-600 text-white px-5 py-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-xl">📢</span>
+                    <div>
+                        <h3 class="font-extrabold text-base sm:text-lg leading-tight">Cue Card: Pengumuman Pembagian Rapor</h3>
+                        <p class="text-xs text-blue-100">9.1 Kelas Sendiri • 9.2 Depan (7.3) • 9.3 Belakang (7.4)</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeRaporModal('fix')" class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition" aria-label="Tutup">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-5 sm:p-7 space-y-4 text-base sm:text-lg leading-relaxed max-h-[75vh] overflow-y-auto">
+                <p>
+                    "Bapak dan Ibu yang kami hormati, sebelum kita tutup, izin kami menyampaikan informasi terkait agenda <strong>Pembagian Rapor</strong> setelah sesi ini bersama <em>Homeroom Teacher</em> masing-masing kelas:"
+                </p>
+                <div class="space-y-3 bg-blue-50 dark:bg-blue-950/40 p-4 rounded-xl border border-blue-200 dark:border-blue-800/60">
+                    <div class="flex items-start gap-2.5">
+                        <span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-xs font-extrabold shrink-0 mt-1">9.1</span>
+                        <p><strong>Ms. Namira Mutmainah, S.Pd.</strong> — bertempat di <strong class="word-sync text-blue-800 dark:text-blue-300" data-sync="rapor_91">Ruang Kelas 9.1</strong>.</p>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-xs font-extrabold shrink-0 mt-1">9.2</span>
+                        <p><strong>Ms. Mona Rezki Aulia, S.Pd., Gr.</strong> — bertempat di <strong class="word-sync text-blue-800 dark:text-blue-300" data-sync="rapor_92">Area Ruang Kelas Bagian Depan (Ruang 7.3)</strong>.</p>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-xs font-extrabold shrink-0 mt-1">9.3</span>
+                        <p><strong>Mr. Syahri Rahman, S.Pd., Gr.</strong> — bertempat di <strong class="word-sync text-blue-800 dark:text-blue-300" data-sync="rapor_93">Area Ruang Kelas Bagian Belakang (Ruang 7.4)</strong>.</p>
+                    </div>
+                </div>
+                <p>
+                    "Bapak dan Ibu dipersilakan langsung menuju lokasi masing-masing setelah sesi ini kita tutup bersama."
+                </p>
+                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
+                        <input type="checkbox" id="toggleRaporModal" checked onchange="toggleRaporInScript(this.checked)" class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                        <span>Sertakan di Sesi Penutup & Draf Word</span>
+                    </label>
+                    <button type="button" onclick="closeRaporModal('fix')" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-bold hover:opacity-90 transition">
+                        Tutup Jendela
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Jendela Tambahan 2 (Hijau): Backup Plan Jika Lokasi Berubah Mendadak -->
+    <div id="raporBackupModal" onclick="if(event.target === this) closeRaporModal('backup')" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-emerald-200 dark:border-emerald-800 shadow-2xl overflow-hidden">
+            <div class="bg-emerald-600 text-white px-5 py-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-xl">🏫</span>
+                    <div>
+                        <h3 class="font-extrabold text-base sm:text-lg leading-tight">Backup Plan: Jika Lokasi Pembagian Rapor Berubah</h3>
+                        <p class="text-xs text-emerald-100">Cadangan cepat apabila seluruh kelas pindah atau tetap di ruangan</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeRaporModal('backup')" class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition" aria-label="Tutup">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-5 sm:p-7 space-y-5 text-base leading-relaxed max-h-[75vh] overflow-y-auto">
+                <!-- Opsi A: Semua di Kelas Masing-masing -->
+                <div class="bg-emerald-50 dark:bg-emerald-950/40 p-4 rounded-xl border border-emerald-200 dark:border-emerald-800/60 space-y-2">
+                    <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-600 text-white text-xs font-extrabold">
+                        Opsi Cadangan A — Semua Pindah ke Kelas Masing-Masing
+                    </span>
+                    <p>
+                        "Sebagai informasi tambahan, setelah sesi ini berakhir akan dilanjutkan dengan <strong>Pembagian Rapor</strong> bersama <em>Homeroom Teacher</em> di <strong>ruang kelas masing-masing</strong>: <strong>Kelas 9.1</strong> bersama <strong>Ms. Namira</strong>, <strong>Kelas 9.2</strong> bersama <strong>Ms. Mona</strong>, dan <strong>Kelas 9.3</strong> bersama <strong>Mr. Syahri</strong>. Bapak dan Ibu dipersilakan menuju kelas ananda setelah acara ini ditutup."
+                    </p>
+                </div>
+
+                <!-- Opsi B: Semua Tetap di Ruang 73-74 -->
+                <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+                    <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-700 dark:bg-slate-600 text-white text-xs font-extrabold">
+                        Opsi Cadangan B — Semua Tetap di Ruang 73-74
+                    </span>
+                    <p>
+                        "Sebagai informasi tambahan, agenda <strong>Pembagian Rapor</strong> setelah ini akan tetap dilaksanakan di <strong>Ruang 73-74</strong> ini. Bapak dan Ibu dipersilakan untuk tetap berada di ruangan dan langsung menghampiri meja <em>Homeroom Teacher</em> masing-masing (<strong>Ms. Namira – 9.1</strong>, <strong>Ms. Mona – 9.2</strong>, dan <strong>Mr. Syahri – 9.3</strong>)."
+                    </p>
+                </div>
+
+                <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+                    <button type="button" onclick="closeRaporModal('backup')" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-bold hover:opacity-90 transition">
+                        Tutup Jendela
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Notification (Pengganti alert) -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2.5 rounded-xl shadow-lg text-sm font-semibold pointer-events-none">
         Notifikasi
     </div>
-        // Atur cepat nama pemateri Agenda 3 (Mr. Muhammad Amiruddin / Ms. Wulan / Keduanya) & sinkronkan ke semua bagian
-        function setHumasPresenter(name) {
-            ['humas_name', 'humas_call', 'humas_thanks'].forEach(key => {
-                const el = document.querySelector(`[contenteditable="true"][data-key="${key}"]`);
-                if (el) el.textContent = name;
-                try {
-                    localStorage.setItem(`mc_field_${key}`, name);
-                } catch (e) {}
-                syncToWord(key, name);
-            });
-            updateHumasBtnState(name);
-            showToast(`Pemateri Agenda 3 diatur ke ${name}`);
-        }
+
+    <script>
+        // ================= 1. JAM REAL-TIME =================
+        function updateClock() {
+            const clockEl = document.getElementById('liveClock');
+            if (!clockEl) return;
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+            clockEl.textContent = `${h}:${m}:${s}`;
         }
         setInterval(updateClock, 1000);
         updateClock();
@@ -811,14 +1068,12 @@
             const state = timers[sectionNum];
 
             if (state.running) {
-                // Jeda timer
                 clearInterval(state.interval);
                 state.running = false;
                 btn.classList.remove('bg-emerald-600', 'text-white');
                 btn.classList.add('bg-amber-500', 'text-white');
                 btn.textContent = `⏸ ${formatTime(state.remaining)}`;
             } else {
-                // Reset jika sudah habis
                 if (state.remaining <= 0) {
                     state.remaining = state.defaultSeconds;
                 }
@@ -872,7 +1127,6 @@
                 }
             }
 
-            // Tampilkan / sembunyikan elemen khusus Kalam Ilahi
             document.querySelectorAll('.kalam-only').forEach(el => {
                 el.classList.toggle('hidden', !isWithKalam);
             });
@@ -882,7 +1136,6 @@
                 tipsNoKalam.classList.toggle('hidden', isWithKalam);
             }
 
-            // Perbarui judul & estimasi waktu sesi 1 & 2
             const navPill1 = document.getElementById('nav-pill-1');
             const titleSec1 = document.getElementById('title-sec-1');
             const timeBadge1 = document.getElementById('time-badge-1');
@@ -910,7 +1163,6 @@
                 sessionDurations[2] = 30;
             }
 
-            // Reset timer sesi 1 & 2 jika sedang tidak berjalan
             [1, 2].forEach(sec => {
                 const btn = document.getElementById(`timer-btn-${sec}`);
                 if (!timers[sec] || !timers[sec].running) {
@@ -932,14 +1184,21 @@
                 localStorage.setItem('mc_kalam_version', version);
             } catch (e) {}
         }
+
+        // ================= 7. EDITABLE FIELDS & SINKRONISASI =================
+        function initEditableFields() {
+            const editables = document.querySelectorAll('[contenteditable="true"][data-key]');
+            editables.forEach(el => {
+                const key = el.getAttribute('data-key');
+
                 // Pulihkan nilai tersimpan jika ada (sekaligus perbarui cache nama lama Mr. Amir)
                 try {
                     let saved = localStorage.getItem(`mc_field_${key}`);
                     if (saved) {
-                        if (saved === 'Mr. Amir') {
+                        if (saved === 'Mr. Amir' || saved === 'Mr. Muhammad Amiruddin') {
                             saved = 'Mr. M. Amirrudin Hamid, M.Pd.';
                             localStorage.setItem(`mc_field_${key}`, saved);
-                        } else if (saved === 'Mr. Amir & Ms. Wulan') {
+                        } else if (saved === 'Mr. Amir & Ms. Wulan' || saved === 'Mr. Muhammad Amiruddin & Ms. Wulan') {
                             saved = 'Mr. M. Amirrudin Hamid, M.Pd. & Ms. Wulan';
                             localStorage.setItem(`mc_field_${key}`, saved);
                         }
@@ -948,26 +1207,24 @@
                     }
                 } catch (e) {}
 
-                // Dengarkan perubahan teks secara langsung & sinkronkan
+                // Dengarkan perubahan teks secara langsung & sinkronkan ke semua target
                 el.addEventListener('input', () => {
                     const val = el.textContent;
                     try {
                         localStorage.setItem(`mc_field_${key}`, val);
                     } catch (e) {}
                     syncToWord(key, val);
-        // Atur cepat nama pemateri Manajemen & Humas (Mr. M. Amirrudin Hamid, M.Pd. / Ms. Wulan / Keduanya) & sinkronkan ke semua bagian
-        function setHumasPresenter(name) {
-            ['humas_name', 'humas_call', 'humas_thanks'].forEach(key => {
-                const el = document.querySelector(`[contenteditable="true"][data-key="${key}"]`);
-                if (el) el.textContent = name;
-                try {
-                    localStorage.setItem(`mc_field_${key}`, name);
-                } catch (e) {}
-                syncToWord(key, name);
-            });
-            updateHumasBtnState(name);
-            showToast(`Pemateri diatur ke ${name}`);
-        }
+
+                    if (key.startsWith('qari_')) {
+                        ['qari_name', 'qari_call', 'qari_thanks'].forEach(otherKey => {
+                            if (otherKey !== key) {
+                                const otherEl = document.querySelector(`[contenteditable="true"][data-key="${otherKey}"]`);
+                                if (otherEl) otherEl.textContent = val;
+                                try {
+                                    localStorage.setItem(`mc_field_${otherKey}`, val);
+                                } catch (e) {}
+                                syncToWord(otherKey, val);
+                            }
                         });
                     } else if (key.startsWith('humas_')) {
                         ['humas_name', 'humas_call', 'humas_thanks'].forEach(otherKey => {
@@ -985,14 +1242,14 @@
                 });
             });
 
-            // Sinkronkan status tombol pilihan cepat pemateri Humas saat halaman dimuat
+            // Sinkronkan status tombol pilihan cepat pemateri Manajemen & Humas saat halaman dimuat
             try {
                 const savedHumas = localStorage.getItem('mc_field_humas_name');
                 if (savedHumas) updateHumasBtnState(savedHumas);
             } catch (e) {}
         }
 
-        // Atur cepat nama pemateri Humas (Mr. Amir / Ms. Wulan / Keduanya) & sinkronkan ke semua bagian
+        // Atur cepat nama pemateri Manajemen & Humas & sinkronkan ke semua bagian
         function setHumasPresenter(name) {
             ['humas_name', 'humas_call', 'humas_thanks'].forEach(key => {
                 const el = document.querySelector(`[contenteditable="true"][data-key="${key}"]`);
@@ -1003,10 +1260,10 @@
                 syncToWord(key, name);
             });
             updateHumasBtnState(name);
-            showToast(`Pemateri Humas diatur ke ${name}`);
+            showToast(`Pemateri diatur ke ${name}`);
         }
 
-        // Perbarui tampilan aktif tombol pilihan cepat pemateri Humas
+        // Perbarui tampilan aktif tombol pilihan cepat pemateri Manajemen & Humas
         function updateHumasBtnState(currentVal) {
             const activeClasses = ['bg-emerald-600', 'text-white', 'border-emerald-600', 'shadow-sm'];
             const inactiveClasses = ['bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200', 'border-slate-200', 'dark:border-slate-700', 'hover:border-emerald-400', 'hover:text-emerald-700', 'dark:hover:text-emerald-300'];
@@ -1031,7 +1288,48 @@
             });
         }
 
-        // ================= 8. SALIN DRAF KE WORD =================
+        // ================= 8. JENDELA PENGUMUMAN PEMBAGIAN RAPOR & BACKUP PLAN =================
+        function openRaporModal(type) {
+            const modalId = type === 'backup' ? 'raporBackupModal' : 'raporFixModal';
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeRaporModal(type) {
+            const modalId = type === 'backup' ? 'raporBackupModal' : 'raporFixModal';
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleRaporInScript(isChecked) {
+            const inlineBlock = document.getElementById('raporInlineBlock');
+            const wordBlock = document.getElementById('raporWordBlock');
+            if (inlineBlock) inlineBlock.classList.toggle('hidden', !isChecked);
+            if (wordBlock) wordBlock.classList.toggle('hidden', !isChecked);
+
+            ['toggleRaporInline', 'toggleRaporWord', 'toggleRaporModal'].forEach(id => {
+                const cb = document.getElementById(id);
+                if (cb) cb.checked = isChecked;
+            });
+
+            try {
+                localStorage.setItem('mc_show_rapor', isChecked ? '1' : '0');
+            } catch (e) {}
+        }
+
+        // Tutup modal dengan tombol ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeRaporModal('fix');
+                closeRaporModal('backup');
+            }
+        });
+
+        // ================= 9. SALIN DRAF KE WORD =================
         function copyWordDraft() {
             const docEl = document.getElementById('wordDocContent');
             if (!docEl) return;
@@ -1056,7 +1354,7 @@
             }
         }
 
-        // ================= 9. NOTIFIKASI TOAST =================
+        // ================= 10. NOTIFIKASI TOAST =================
         let toastTimeout = null;
         function showToast(message) {
             const toast = document.getElementById('toast');
@@ -1081,6 +1379,10 @@
                 const savedVersion = localStorage.getItem('mc_kalam_version');
                 if (savedVersion === 'without' || savedVersion === 'with') {
                     switchKalamVersion(savedVersion);
+                }
+                const savedRapor = localStorage.getItem('mc_show_rapor');
+                if (savedRapor === '0') {
+                    toggleRaporInScript(false);
                 }
             } catch (e) {}
         });
