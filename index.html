@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cue Card MC & Moderator - Pertemuan Orang Tua Kelas 9</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        // Konfigurasi Tailwind untuk Dark Mode berbasis class dan Font Inter
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Transisi halus untuk perubahan ukuran font dan tema */
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        /* Highlight halus untuk kolom yang bisa diedit langsung */
+        .editable-field {
+            border-bottom: 2px dashed #10b981;
+            padding: 0 4px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+        .editable-field:focus {
+            outline: none;
+            background-color: rgba(16, 185, 129, 0.15);
+            border-bottom-style: solid;
+        }
+        /* Menyembunyikan scrollbar horizontal pada navigasi tab di mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-emerald-200 selection:text-emerald-900 dark:selection:bg-emerald-800 dark:selection:text-emerald-100">
+
+    <!-- Sticky Header: Kontrol Ukuran Font, Jam WITA, Tema, dan Progress -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Identitas Acara Singkat -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
+                        MC
+                    </div>
+                    <div>
+                        <h1 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-tight">
+                            Parenting & Sosialisasi Kelas 9
+                        </h1>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                            Al Mazaya Islamic JHS • Ruang 73-74
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Kontrol Alat Bantu MC -->
+                <div class="flex items-center gap-2">
+                    <!-- Jam Real-time -->
+                    <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200" title="Waktu Saat Ini">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span id="liveClock">10:00:00</span>
+                    </div>
+
+                    <!-- Kontrol Ukuran Teks -->
+                    <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-1 border border-slate-200 dark:border-slate-700">
+                        <button onclick="changeFontSize(-1)" class="px-2.5 py-1 text-xs font-bold rounded-md hover:bg-white dark:hover:bg-slate-700 transition" aria-label="Perkecil huruf" title="Perkecil huruf">A-</button>
+                        <span class="text-xs text-slate-400 px-1">|</span>
+                        <button onclick="changeFontSize(1)" class="px-2.5 py-1 text-xs font-bold rounded-md hover:bg-white dark:hover:bg-slate-700 transition" aria-label="Perbesar huruf" title="Perbesar huruf">A+</button>
+                    </div>
+
+                    <!-- Toggle Mode Gelap / Terang -->
+                    <button onclick="toggleDarkMode()" id="themeBtn" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition" aria-label="Ganti Tema" title="Mode Gelap / Terang">
+                        <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- UI Pengalih Mode: Interaktif (Panggung) vs Draf Word (Copy-Paste) -->
+            <div class="mt-3 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl grid grid-cols-2 gap-1 border border-slate-200 dark:border-slate-700">
+                <button onclick="switchMode('interactive')" id="tab-interactive" class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-sm transition-all">
+                    <span>🎤</span>
+                    <span>Mode Interaktif (Panggung)</span>
+                </button>
+                <button onclick="switchMode('word')" id="tab-word" class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+                    <span>📄</span>
+                    <span>Mode Draf Word (Copy-Paste)</span>
+                </button>
+            </div>
+
+            <!-- UI Pemilih Versi: Dengan Kalam Ilahi vs Tanpa Kalam Ilahi -->
+            <div class="mt-2 p-1 bg-emerald-50/80 dark:bg-emerald-950/40 rounded-xl grid grid-cols-2 gap-1 border border-emerald-200/80 dark:border-emerald-800/60">
+                <button onclick="switchKalamVersion('with')" id="ver-with-kalam" class="flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-sm transition-all">
+                    <span>📖</span>
+                    <span>Versi 1: Dengan Kalam Ilahi</span>
+                </button>
+                <button onclick="switchKalamVersion('without')" id="ver-without-kalam" class="flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-semibold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100/70 dark:hover:bg-emerald-900/40 transition-all">
+                    <span>⚡</span>
+                    <span>Versi 2: Tanpa Kalam Ilahi</span>
+                </button>
+            </div>
+
+            <!-- Bagian Navigasi & Progress (Khusus Mode Interaktif) -->
+            <div id="interactiveHeaderExtras">
+                <!-- Navigasi Cepat Antar Sesi -->
+                <nav class="flex items-center gap-2 mt-3 overflow-x-auto no-scrollbar pb-1" aria-label="Navigasi Agenda">
+                    <a href="#sec-1" id="nav-pill-1" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 hover:bg-emerald-200 transition">1. Pembukaan & Kalam Ilahi</a>
+                    <a href="#sec-2" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 transition">2. Sem. Genap & Diskusi</a>
+                    <a href="#sec-3" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 transition">3. Unit SMA</a>
+                    <a href="#sec-4" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 transition">4. Pemaparan Humas</a>
+                    <a href="#sec-5" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 transition">5. Penutup</a>
+                </nav>
+
+                <!-- Progress Bar Penyelesaian Sesi -->
+                <div class="mt-2 flex items-center gap-2">
+                    <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                        <div id="progressBar" class="bg-emerald-500 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <span id="progressText" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 shrink-0">0/5 Selesai</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="max-w-4xl mx-auto px-4 py-6 pb-24">
+
+        <!-- ==================== TAMPILAN 1: MODE INTERAKTIF ==================== -->
+        <div id="interactiveView" class="space-y-6">
+
+            <!-- Info Ringkas & Panduan Petugas -->
+            <section class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4 mb-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 mb-1.5">
+                            Kamis, 17 Desember 2026 • 10.00 – 11.00 WITA
+                        </span>
+                        <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">
+                            Naskah MC & Moderator
+                        </h2>
+                    </div>
+                    <div class="text-xs text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-100 dark:border-slate-700">
+                        <p><strong class="text-slate-900 dark:text-white">MC/Mod:</strong> Mr. Taqwa Ridha</p>
+                        <p><strong class="text-slate-900 dark:text-white">Notulen:</strong> Ms. Namira • <strong class="text-slate-900 dark:text-white">Dok:</strong> Ms. Kalila</p>
+                        <p><strong class="text-slate-900 dark:text-white">Penyambut:</strong> Ms. Mona & Mr. Syahri</p>
+                    </div>
+                </div>
+                <p id="tips-kalam" class="kalam-only text-xs text-slate-500 dark:text-slate-400">
+                    💡 <strong>Tips:</strong> Klik teks bergaris putus-putus hijau untuk mengisi nama petugas Kalam Ilahi secara langsung, atau gunakan tombol pilih cepat di <strong>Pemaparan Humas</strong> untuk memilih <strong>Mr. Amir / Ms. Wulan</strong>. Gunakan tombol <strong>A- / A+</strong> di atas untuk mengatur ukuran bacaan.
+                </p>
+                <p id="tips-no-kalam" class="hidden text-xs text-slate-500 dark:text-slate-400">
+                    💡 <strong>Tips:</strong> Anda sedang membuka <strong>Versi Tanpa Kalam Ilahi</strong>. Gunakan tombol pilih cepat di <strong>Pemaparan Humas</strong> untuk memilih <strong>Mr. Amir / Ms. Wulan</strong> secara langsung. Gunakan tombol <strong>A- / A+</strong> di atas untuk mengatur ukuran bacaan.
+                </p>
+            </section>
+
+            <!-- Container Utama Naskah (untuk kontrol ukuran huruf) -->
+            <div id="scriptContainer" class="space-y-6 text-lg leading-relaxed">
+
+            <!-- ================= SESI 1: PEMBUKAAN & KALAM ILAHI ================= -->
+            <article id="sec-1" class="section-card scroll-mt-36 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-all">
+                <div class="bg-slate-50 dark:bg-slate-800/60 px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <input type="checkbox" id="check-1" onchange="toggleSectionDone(1)" class="w-5 h-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+                        <label for="check-1" id="title-sec-1" class="font-bold text-slate-900 dark:text-white cursor-pointer text-base sm:text-lg">
+                            1. Pembukaan & Kalam Ilahi
+                        </label>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="time-badge-1" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
+                            10.00 – 10.10 (10 Menit)
+                        </span>
+                        <button onclick="toggleTimer(1)" id="timer-btn-1" class="text-xs font-bold px-3 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-emerald-600 hover:text-white transition">
+                            ⏱ 10:00
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Isi Naskah Sesi 1 -->
+                <div class="p-5 sm:p-7 space-y-5">
+                    <p class="font-bold text-slate-900 dark:text-white text-xl">
+                        Assalamu’alaikum warahmatullahi wabarakatuh.<br>
+                        <span class="font-normal text-base sm:text-lg text-slate-700 dark:text-slate-300">Selamat pagi, Bapak dan Ibu Orang Tua Murid yang kami hormati.</span>
+                    </p>
+
+                    <!-- Daftar Sapaan Kehormatan -->
+                    <ul class="space-y-2.5 pl-4 border-l-4 border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/20 py-3 pr-3 rounded-r-xl list-none">
+                        <li>
+                            • <strong>Honorable</strong>, Principal of <strong>Al Mazaya Islamic Junior High School</strong>, <strong>Ms. Siti Mardiah A., Gr., M.Pd.</strong>;
+                        </li>
+                        <li>
+                            • <strong>Honorable</strong>, Principal of <strong>Al Mazaya Islamic Senior High School</strong>, <strong>Mr. Muhammad Firdaus, S.Pd., Gr.</strong>;
+                        </li>
+                        <li>
+                            • <strong>Respected</strong>, the <strong>9th Grade Homeroom Teachers</strong>:
+                            <ul class="pl-5 mt-1.5 space-y-1 text-base">
+                                <li>- <em>Homeroom Teacher 9.1</em>, <strong>Ms. Namira Mutmainah, S.Pd.</strong>;</li>
+                                <li>- <em>Homeroom Teacher 9.2</em>, <strong>Ms. Mona Rezki Aulia, S.Pd., Gr.</strong>;</li>
+                                <li>- <em>Homeroom Teacher 9.3</em>, <strong>Mr. Syahri Rahman, S.Pd., Gr.</strong>;</li>
+                            </ul>
+                        </li>
+                        <li>
+                            • Serta <strong>Bapak dan Ibu Orang Tua Murid Kelas 9</strong> yang kami hormati.
+                        </li>
+                    </ul>
+
+                    <p>
+                        Pertama-tama, marilah kita panjatkan puji dan syukur ke hadirat <strong>Allah Subhanahu wa Ta’ala</strong> atas rahmat dan karunia-Nya, sehingga kita dapat berkumpul hari ini di <strong>Ruang 73-74</strong> dalam keadaan sehat.
+                    </p>
+
+                    <p>
+                        Tak lupa pula, shalawat serta salam senantiasa kita haturkan kepada junjungan kita, Nabi Besar <strong>Muhammad Shallallahu ‘alaihi wa sallam</strong>, beserta keluarga, sahabat, dan pengikutnya hingga akhir zaman. Terima kasih atas waktu dan kehadiran Bapak serta Ibu di tengah kesibukan pagi ini.
+                    </p>
+
+                    <p>
+                        Perkenalkan, saya <strong>Mr. Taqwa Ridha</strong> yang akan memandu jalannya sesi hari ini sebagai MC sekaligus Moderator, mulai pukul <strong>10.00 hingga 11.00 WITA</strong>.
+                    </p>
+
+                    <div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4 border border-slate-200 dark:border-slate-700/70">
+                        <p class="font-semibold text-slate-900 dark:text-white mb-2">
+                            Sebelum kita mulai, izin saya menyampaikan susunan agenda kita hari ini:
+                        </p>
+                        <ol class="list-decimal list-inside space-y-1 font-bold text-slate-800 dark:text-slate-100">
+                            <li class="kalam-only">Pembacaan Kalam Ilahi</li>
+                            <li>Sosialisasi Program Semester Genap dan Sharing with Parents</li>
+                            <li>Sosialisasi Unit SMA</li>
+                            <li>Pemaparan dari Humas Al Mazaya Islamic School</li>
+                            <li>Penutup</li>
+                        </ol>
+                    </div>
+
+                    <p class="pt-1">
+                        Untuk mengawali dan memohon keberkahan pada sesi hari ini, marilah kita buka bersama dengan mengucapkan <strong>Basmalah</strong>. <strong>Bismillahirrahmanirrahim.</strong>
+                    </p>
+
+                    <!-- Bagian Khusus Pembacaan Kalam Ilahi -->
+                    <div class="kalam-only space-y-4 pt-3 border-t border-slate-100 dark:border-slate-800">
+                        <p>
+                            Selanjutnya, marilah kita simak bersama pembacaan <strong>Kalam Ilahi</strong> yang akan dilantunkan oleh <span contenteditable="true" data-key="qari_name" class="editable-field font-bold text-slate-900 dark:text-white">[Ustadz/Ustadzah ...]</span>.
+                        </p>
+
+                        <p>
+                            Kepada <span contenteditable="true" data-key="qari_call" class="editable-field font-bold text-slate-900 dark:text-white">[Ustadz/Ustadzah ...]</span>, <strong>kami persilakan.</strong>
+                        </p>
+
+                        <!-- Stage Cue -->
+                        <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-xl p-3.5 text-sm text-amber-900 dark:text-amber-200 flex items-center gap-3">
+                            <span class="text-lg">📖</span>
+                            <span><strong>[JEDA PEMBACAAN KALAM ILAHI]</strong> — Persilakan petugas membacakan ayat suci Al-Qur'an.</span>
+                        </div>
+
+                        <p>
+                            <strong>Jazakumullahu khairan katsiran.</strong> Terima kasih kami sampaikan kepada <span contenteditable="true" data-key="qari_thanks" class="editable-field font-bold text-slate-900 dark:text-white">[Ustadz/Ustadzah ...]</span> atas pembacaan Kalam Ilahi.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ================= SESI 2: AGENDA 1 ================= -->
+            <article id="sec-2" class="section-card scroll-mt-36 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-all">
+                <div class="bg-slate-50 dark:bg-slate-800/60 px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <input type="checkbox" id="check-2" onchange="toggleSectionDone(2)" class="w-5 h-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+                        <label for="check-2" class="font-bold text-slate-900 dark:text-white cursor-pointer text-base sm:text-lg">
+                            2. Sosialisasi Program Semester Genap & Sharing with Parents
+                        </label>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="time-badge-2" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
+                            10.10 – 10.35 (25 Menit)
+                        </span>
+                        <button onclick="toggleTimer(2)" id="timer-btn-2" class="text-xs font-bold px-3 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-emerald-600 hover:text-white transition">
+                            ⏱ 25:00
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-7 space-y-5">
+                    <p>
+                        Kita lanjutkan ke agenda pertama, yaitu <strong>Sosialisasi Program Semester Genap dan Sharing with Parents</strong>, yang akan disampaikan dan dipandu langsung oleh <strong>Ms. Siti Mardiah A., Gr., M.Pd.</strong>
+                    </p>
+
+                    <p>
+                        Kepada <strong>Ms. Siti Mardiah</strong>, <strong>kami persilakan.</strong>
+                    </p>
+
+                    <!-- Stage Cue -->
+                    <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-xl p-3.5 text-sm text-amber-900 dark:text-amber-200 flex items-center gap-3">
+                        <span class="text-lg">🎤</span>
+                        <span><strong>[JEDA PEMAPARAN & DISKUSI — MS. DIAH]</strong> — Pantau durasi agar selesai maksimal pukul 10.35.</span>
+                    </div>
+
+                    <!-- Script Darurat Waktu Mepet -->
+                    <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-xl p-4 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">⚠️ Script Cadangan Jika Waktu Mepet (10.30)</span>
+                        </div>
+                        <p class="text-sm sm:text-base text-amber-950 dark:text-amber-100 italic">
+                            "Mohon maaf, Bapak dan Ibu. Mengingat keterbatasan waktu dan masih adanya agenda berikutnya, sesi diskusi kita cukupkan sampai di sini. Masukan lebih lanjut dapat disampaikan melalui <strong>Wali Kelas</strong> masing-masing."
+                        </p>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Transisi Setelah Agenda 1:</span>
+                        <p>
+                            Terima kasih banyak kepada <strong>Ms. Siti Mardiah</strong> atas pemaparannya, serta terima kasih kepada Bapak dan Ibu atas masukan dan kerja samanya.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ================= SESI 3: AGENDA 2 ================= -->
+            <article id="sec-3" class="section-card scroll-mt-36 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-all">
+                <div class="bg-slate-50 dark:bg-slate-800/60 px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <input type="checkbox" id="check-3" onchange="toggleSectionDone(3)" class="w-5 h-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+                        <label for="check-3" class="font-bold text-slate-900 dark:text-white cursor-pointer text-base sm:text-lg">
+                            3. Sosialisasi Unit SMA
+                        </label>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
+                            10.35 – 10.50 (15 Menit)
+                        </span>
+                        <button onclick="toggleTimer(3, 15)" id="timer-btn-3" class="text-xs font-bold px-3 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-emerald-600 hover:text-white transition">
+                            ⏱ 15:00
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-7 space-y-5">
+                    <p>
+                        Selanjutnya, kita memasuki agenda kedua, yaitu <strong>Sosialisasi Unit SMA</strong>, yang akan disampaikan oleh Kepala <strong>Al Mazaya Islamic Senior High School</strong>, <strong>Mr. Muhammad Firdaus, S.Pd., Gr.</strong>
+                    </p>
+
+                    <p>
+                        Kepada <strong>Mr. Muhammad Firdaus</strong>, <strong>kami persilakan.</strong>
+                    </p>
+
+                    <!-- Stage Cue -->
+                    <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-xl p-3.5 text-sm text-amber-900 dark:text-amber-200 flex items-center gap-3">
+                        <span class="text-lg">🏫</span>
+                        <span><strong>[JEDA PEMAPARAN UNIT SMA — MR. FIRDAUS]</strong> — Pantau durasi agar selesai maksimal pukul 10.50.</span>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Transisi Setelah Agenda 2:</span>
+                        <p>
+                            Terima kasih banyak kepada <strong>Mr. Muhammad Firdaus</strong> atas informasi yang telah disampaikan. Semoga menjadi referensi yang bermanfaat bagi kelanjutan pendidikan putra-putri kita.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ================= SESI 4: PEMAPARAN HUMAS ================= -->
+            <article id="sec-4" class="section-card scroll-mt-36 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-all">
+                <div class="bg-slate-50 dark:bg-slate-800/60 px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <input type="checkbox" id="check-4" onchange="toggleSectionDone(4)" class="w-5 h-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+                        <label for="check-4" class="font-bold text-slate-900 dark:text-white cursor-pointer text-base sm:text-lg">
+                            4. Pemaparan dari Humas Al Mazaya Islamic School
+                        </label>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
+                            10.50 – 10.55 (5 Menit)
+                        </span>
+                        <button onclick="toggleTimer(4, 5)" id="timer-btn-4" class="text-xs font-bold px-3 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-emerald-600 hover:text-white transition">
+                            ⏱ 05:00
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-7 space-y-5">
+                    <!-- Pilihan Cepat Pemateri Humas -->
+                    <div class="bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/50 rounded-xl p-3 flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-emerald-800 dark:text-emerald-300 mr-1">Pilih Cepat Pemateri:</span>
+                        <button type="button" onclick="setHumasPresenter('Mr. Amir')" data-humas-btn="Mr. Amir" class="humas-btn px-3 py-1.5 rounded-lg text-xs font-bold border bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition">
+                            Mr. Amir
+                        </button>
+                        <button type="button" onclick="setHumasPresenter('Ms. Wulan')" data-humas-btn="Ms. Wulan" class="humas-btn px-3 py-1.5 rounded-lg text-xs font-bold border bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition">
+                            Ms. Wulan
+                        </button>
+                        <button type="button" onclick="setHumasPresenter('Mr. Amir & Ms. Wulan')" data-humas-btn="Mr. Amir & Ms. Wulan" class="humas-btn px-3 py-1.5 rounded-lg text-xs font-bold border bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition">
+                            Keduanya
+                        </button>
+                    </div>
+
+                    <p>
+                        Kita lanjutkan ke agenda ketiga, yaitu <strong>Pemaparan dari Humas Al Mazaya Islamic School</strong>, yang akan disampaikan oleh <span contenteditable="true" data-key="humas_name" class="editable-field font-bold text-slate-900 dark:text-white">[Mr. Amir / Ms. Wulan]</span>.
+                    </p>
+
+                    <p>
+                        Kepada <span contenteditable="true" data-key="humas_call" class="editable-field font-bold text-slate-900 dark:text-white">[Mr. Amir / Ms. Wulan]</span>, <strong>kami persilakan.</strong>
+                    </p>
+
+                    <!-- Stage Cue -->
+                    <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-xl p-3.5 text-sm text-amber-900 dark:text-amber-200 flex items-center gap-3">
+                        <span class="text-lg">📢</span>
+                        <span><strong>[JEDA PEMAPARAN HUMAS AL MAZAYA]</strong> — Pantau durasi (±5 menit) agar selesai maksimal pukul 10.55.</span>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Transisi Setelah Agenda 3:</span>
+                        <p>
+                            Terima kasih banyak kepada <span contenteditable="true" data-key="humas_thanks" class="editable-field font-bold text-slate-900 dark:text-white">[Mr. Amir / Ms. Wulan]</span> atas informasi yang telah disampaikan.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ================= SESI 5: PENUTUP ================= -->
+            <article id="sec-5" class="section-card scroll-mt-36 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-all">
+                <div class="bg-slate-50 dark:bg-slate-800/60 px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <input type="checkbox" id="check-5" onchange="toggleSectionDone(5)" class="w-5 h-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+                        <label for="check-5" class="font-bold text-slate-900 dark:text-white cursor-pointer text-base sm:text-lg">
+                            5. Penutup
+                        </label>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
+                            10.55 – 11.00 (5 Menit)
+                        </span>
+                        <button onclick="toggleTimer(5, 5)" id="timer-btn-5" class="text-xs font-bold px-3 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-emerald-600 hover:text-white transition">
+                            ⏱ 05:00
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-7 space-y-5">
+                    <p>
+                        Bapak dan Ibu yang kami hormati, <strong>kita telah sampai di penghujung sesi hari ini.</strong>
+                    </p>
+
+                    <p>
+                        Mewakili keluarga besar <strong>Al Mazaya Islamic School</strong>, kami mengucapkan terima kasih yang sebesar-besarnya atas kehadiran, waktu, dan dukungan Bapak serta Ibu sekalian.
+                    </p>
+
+                    <p>
+                        Saya, <strong>Mr. Taqwa Ridha</strong>, mohon maaf apabila terdapat kekurangan dalam memandu jalannya sesi hari ini.
+                    </p>
+
+                    <div class="bg-emerald-50 dark:bg-emerald-950/50 rounded-xl p-4 border border-emerald-200 dark:border-emerald-800/60">
+                        <p class="font-bold text-slate-900 dark:text-white">
+                            Terima kasih sekali lagi, semoga aktivitas kita hari ini berjalan lancar.<br>
+                            Wassalamu’alaikum warahmatullahi wabarakatuh.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            </div>
+        </div>
+
+        <!-- ==================== TAMPILAN 2: MODE DRAF WORD ==================== -->
+        <div id="wordView" class="hidden space-y-5">
+            <!-- Panel Aksi Copy ke Word -->
+            <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-base font-bold text-emerald-900 dark:text-emerald-200 flex items-center gap-2">
+                        <span>📄</span> Draf Siap Copy-Paste ke Microsoft Word
+                    </h2>
+                    <p class="text-xs sm:text-sm text-emerald-800 dark:text-emerald-300 mt-1">
+                        Format bersih tanpa tombol panggung. Nama petugas yang Anda ubah di Mode Interaktif otomatis tersinkron ke sini.
+                    </p>
+                    <!-- Pilihan Cepat Pemateri Humas di Mode Word -->
+                    <div class="flex flex-wrap items-center gap-1.5 mt-3">
+                        <span class="text-xs font-bold text-emerald-900 dark:text-emerald-200 mr-1">Pemateri Humas:</span>
+                        <button type="button" onclick="setHumasPresenter('Mr. Amir')" data-humas-btn="Mr. Amir" class="humas-btn px-2.5 py-1 rounded-lg text-xs font-bold border bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition">
+                            Mr. Amir
+                        </button>
+                        <button type="button" onclick="setHumasPresenter('Ms. Wulan')" data-humas-btn="Ms. Wulan" class="humas-btn px-2.5 py-1 rounded-lg text-xs font-bold border bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition">
+                            Ms. Wulan
+                        </button>
+                        <button type="button" onclick="setHumasPresenter('Mr. Amir & Ms. Wulan')" data-humas-btn="Mr. Amir & Ms. Wulan" class="humas-btn px-2.5 py-1 rounded-lg text-xs font-bold border bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition">
+                            Keduanya
+                        </button>
+                    </div>
+                </div>
+                <button onclick="copyWordDraft()" class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-sm shadow-sm transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                    <span>Salin Draf (Copy ke Word)</span>
+                </button>
+            </div>
+
+            <!-- Lembar Dokumen Word (Putih Bersih) -->
+            <div id="wordDocContent" class="bg-white text-slate-900 rounded-2xl border border-slate-200 shadow-md p-6 sm:p-10 space-y-5 text-sm sm:text-base leading-relaxed">
+                <div class="border-b-2 border-slate-800 pb-4">
+                    <h1 class="text-xl sm:text-2xl font-bold text-slate-900 uppercase tracking-tight">
+                        Naskah MC & Moderator – Pertemuan Orang Tua Murid Kelas 9
+                    </h1>
+                    <p class="text-sm text-slate-600 mt-1 font-medium">
+                        Al Mazaya Islamic Junior High School
+                    </p>
+                </div>
+
+                <div class="text-sm space-y-1 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <p><strong>Hari/Tanggal:</strong> Kamis, 17 Desember 2026</p>
+                    <p><strong>Waktu:</strong> 10.00 – 11.00 WITA (60 Menit)</p>
+                    <p><strong>Tempat:</strong> Ruang 73-74</p>
+                    <p><strong>MC & Moderator:</strong> Mr. Taqwa Ridha</p>
+                    <p><strong>Tim Bertugas:</strong> Ms. Namira (Notulen), Ms. Mona & Mr. Syahri (Penyambut), Ms. Kalila (Dokumentasi)</p>
+                </div>
+
+                <!-- Sesi 1 Word -->
+                <div class="space-y-3 pt-2">
+                    <h2 id="word-title-1" class="text-base sm:text-lg font-bold text-slate-900 border-b border-slate-300 pb-1">
+                        1. Pembukaan & Kalam Ilahi (10.00 – 10.10 | 10 Menit)
+                    </h2>
+                    <p>
+                        <strong>Assalamu’alaikum warahmatullahi wabarakatuh.</strong><br>
+                        Selamat pagi, Bapak dan Ibu Orang Tua Murid yang kami hormati.
+                    </p>
+                    <ul class="list-disc list-inside space-y-1.5 pl-2">
+                        <li><strong>Honorable</strong>, Principal of <strong>Al Mazaya Islamic Junior High School</strong>, <strong>Ms. Siti Mardiah A., Gr., M.Pd.</strong>;</li>
+                        <li><strong>Honorable</strong>, Principal of <strong>Al Mazaya Islamic Senior High School</strong>, <strong>Mr. Muhammad Firdaus, S.Pd., Gr.</strong>;</li>
+                        <li><strong>Respected</strong>, the <strong>9th Grade Homeroom Teachers</strong>:
+                            <ul class="list-circle list-inside pl-6 mt-1 space-y-1">
+                                <li><em>Homeroom Teacher 9.1</em>, <strong>Ms. Namira Mutmainah, S.Pd.</strong>;</li>
+                                <li><em>Homeroom Teacher 9.2</em>, <strong>Ms. Mona Rezki Aulia, S.Pd., Gr.</strong>;</li>
+                                <li><em>Homeroom Teacher 9.3</em>, <strong>Mr. Syahri Rahman, S.Pd., Gr.</strong>;</li>
+                            </ul>
+                        </li>
+                        <li>Serta <strong>Bapak dan Ibu Orang Tua Murid Kelas 9</strong> yang kami hormati.</li>
+                    </ul>
+                    <p>
+                        Pertama-tama, marilah kita panjatkan puji dan syukur ke hadirat <strong>Allah Subhanahu wa Ta’ala</strong> atas rahmat dan karunia-Nya, sehingga kita dapat berkumpul hari ini di <strong>Ruang 73-74</strong> dalam keadaan sehat.
+                    </p>
+                    <p>
+                        Tak lupa pula, shalawat serta salam senantiasa kita haturkan kepada junjungan kita, Nabi Besar <strong>Muhammad Shallallahu ‘alaihi wa sallam</strong>, beserta keluarga, sahabat, dan pengikutnya hingga akhir zaman. Terima kasih atas waktu dan kehadiran Bapak serta Ibu di tengah kesibukan pagi ini.
+                    </p>
+                    <p>
+                        Perkenalkan, saya <strong>Mr. Taqwa Ridha</strong> yang akan memandu jalannya sesi hari ini sebagai MC sekaligus Moderator, mulai pukul <strong>10.00 hingga 11.00 WITA</strong>.
+                    </p>
+                    <p>Sebelum kita mulai, izin saya menyampaikan susunan agenda kita hari ini:</p>
+                    <ol class="list-decimal list-inside pl-2 space-y-1 font-semibold">
+                        <li class="kalam-only">Pembacaan Kalam Ilahi</li>
+                        <li>Sosialisasi Program Semester Genap dan Sharing with Parents</li>
+                        <li>Sosialisasi Unit SMA</li>
+                        <li>Pemaparan dari Humas Al Mazaya Islamic School</li>
+                        <li>Penutup</li>
+                    </ol>
+                    <p>
+                        Untuk mengawali dan memohon keberkahan pada sesi hari ini, marilah kita buka bersama dengan mengucapkan <strong>Basmalah</strong>. <strong>Bismillahirrahmanirrahim.</strong>
+                    </p>
+                    <div class="kalam-only space-y-3">
+                        <p>
+                            Selanjutnya, marilah kita simak bersama pembacaan <strong>Kalam Ilahi</strong> yang akan dilantunkan oleh <strong class="word-sync" data-sync="qari_name">[Ustadz/Ustadzah ...]</strong>.
+                        </p>
+                        <p>
+                            Kepada <strong class="word-sync" data-sync="qari_call">[Ustadz/Ustadzah ...]</strong>, kami persilakan.
+                        </p>
+                        <p class="italic text-slate-500">(--- Pembacaan Kalam Ilahi ---)</p>
+                        <p>
+                            <strong>Jazakumullahu khairan katsiran.</strong> Terima kasih kami sampaikan kepada <strong class="word-sync" data-sync="qari_thanks">[Ustadz/Ustadzah ...]</strong> atas pembacaan Kalam Ilahi.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sesi 2 Word -->
+                <div class="space-y-3 pt-2">
+                    <h2 id="word-title-2" class="text-base sm:text-lg font-bold text-slate-900 border-b border-slate-300 pb-1">
+                        2. Agenda 1: Sosialisasi Program Semester Genap & Sharing with Parents (10.10 – 10.35 | 25 Menit)
+                    </h2>
+                    <p>
+                        Kita lanjutkan ke agenda pertama, yaitu <strong>Sosialisasi Program Semester Genap dan Sharing with Parents</strong>, yang akan disampaikan dan dipandu langsung oleh <strong>Ms. Siti Mardiah A., Gr., M.Pd.</strong>
+                    </p>
+                    <p>
+                        Kepada <strong>Ms. Siti Mardiah</strong>, kami persilakan.
+                    </p>
+                    <p class="italic text-slate-500">(--- Pemaparan & Diskusi Bersama Orang Tua oleh Ms. Diah ---)</p>
+                    <p>
+                        <strong>Transisi:</strong> Terima kasih banyak kepada <strong>Ms. Siti Mardiah</strong> atas pemaparannya, serta terima kasih kepada Bapak dan Ibu atas masukan dan kerja samanya.
+                    </p>
+                </div>
+
+                <!-- Sesi 3 Word -->
+                <div class="space-y-3 pt-2">
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900 border-b border-slate-300 pb-1">
+                        3. Agenda 2: Sosialisasi Unit SMA (10.35 – 10.50 | 15 Menit)
+                    </h2>
+                    <p>
+                        Selanjutnya, kita memasuki agenda kedua, yaitu <strong>Sosialisasi Unit SMA</strong>, yang akan disampaikan oleh Kepala <strong>Al Mazaya Islamic Senior High School</strong>, <strong>Mr. Muhammad Firdaus, S.Pd., Gr.</strong>
+                    </p>
+                    <p>
+                        Kepada <strong>Mr. Muhammad Firdaus</strong>, kami persilakan.
+                    </p>
+                    <p class="italic text-slate-500">(--- Pemaparan Unit SMA oleh Mr. Firdaus ---)</p>
+                    <p>
+                        <strong>Transisi:</strong> Terima kasih banyak kepada <strong>Mr. Muhammad Firdaus</strong> atas informasi yang telah disampaikan. Semoga menjadi referensi yang bermanfaat bagi kelanjutan pendidikan putra-putri kita.
+                    </p>
+                </div>
+
+                <!-- Sesi 4 Word -->
+                <div class="space-y-3 pt-2">
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900 border-b border-slate-300 pb-1">
+                        4. Agenda 3: Pemaparan dari Humas Al Mazaya Islamic School (10.50 – 10.55 | 5 Menit)
+                    </h2>
+                    <p>
+                        Kita lanjutkan ke agenda ketiga, yaitu <strong>Pemaparan dari Humas Al Mazaya Islamic School</strong>, yang akan disampaikan oleh <strong class="word-sync" data-sync="humas_name">[Mr. Amir / Ms. Wulan]</strong>.
+                    </p>
+                    <p>
+                        Kepada <strong class="word-sync" data-sync="humas_call">[Mr. Amir / Ms. Wulan]</strong>, kami persilakan.
+                    </p>
+                    <p class="italic text-slate-500">(--- Pemaparan dari Humas Al Mazaya Islamic School ---)</p>
+                    <p>
+                        <strong>Transisi:</strong> Terima kasih banyak kepada <strong class="word-sync" data-sync="humas_thanks">[Mr. Amir / Ms. Wulan]</strong> atas informasi yang telah disampaikan.
+                    </p>
+                </div>
+
+                <!-- Sesi 5 Word -->
+                <div class="space-y-3 pt-2">
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900 border-b border-slate-300 pb-1">
+                        5. Penutup (10.55 – 11.00 | 5 Menit)
+                    </h2>
+                    <p>
+                        Bapak dan Ibu yang kami hormati, kita telah sampai di penghujung sesi hari ini.
+                    </p>
+                    <p>
+                        Mewakili keluarga besar <strong>Al Mazaya Islamic School</strong>, kami mengucapkan terima kasih yang sebesar-besarnya atas kehadiran, waktu, dan dukungan Bapak serta Ibu sekalian.
+                    </p>
+                    <p>
+                        Saya, <strong>Mr. Taqwa Ridha</strong>, mohon maaf apabila terdapat kekurangan dalam memandu jalannya sesi hari ini.
+                    </p>
+                    <p>
+                        Terima kasih sekali lagi, semoga aktivitas kita hari ini berjalan lancar.<br>
+                        <strong>Wassalamu’alaikum warahmatullahi wabarakatuh.</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2.5 rounded-xl shadow-lg text-sm font-semibold pointer-events-none">
+        Notifikasi
+    </div>
+
+    <script>
+        // ================= 1. JAM REAL-TIME =================
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const clockEl = document.getElementById('liveClock');
+            if (clockEl) {
+                clockEl.textContent = `${hours}:${minutes}:${seconds}`;
+            }
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // ================= 2. KONTROL UKURAN FONT =================
+        const fontSizes = ['text-sm', 'text-base', 'text-lg', 'text-xl', 'text-2xl'];
+        let currentFontIndex = 2; // Default: text-lg
+
+        function changeFontSize(delta) {
+            const container = document.getElementById('scriptContainer');
+            if (!container) return;
+
+            const nextIndex = Math.max(0, Math.min(fontSizes.length - 1, currentFontIndex + delta));
+            if (nextIndex !== currentFontIndex) {
+                container.classList.remove(fontSizes[currentFontIndex], 'sm:text-lg');
+                currentFontIndex = nextIndex;
+                container.classList.add(fontSizes[currentFontIndex]);
+                showToast('Ukuran huruf diperbarui');
+            }
+        }
+
+        // ================= 3. MODE GELAP / TERANG =================
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            try {
+                localStorage.setItem('mc_theme', isDark ? 'dark' : 'light');
+            } catch (e) {}
+        }
+
+        // Inisialisasi tema tersimpan
+        try {
+            if (localStorage.getItem('mc_theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+        } catch (e) {}
+
+        // ================= 4. PROGRESS CHECKLIST SESI =================
+        function toggleSectionDone(sectionNum) {
+            const card = document.getElementById(`sec-${sectionNum}`);
+            const checkbox = document.getElementById(`check-${sectionNum}`);
+            if (!card || !checkbox) return;
+
+            if (checkbox.checked) {
+                card.classList.add('opacity-60');
+            } else {
+                card.classList.remove('opacity-60');
+            }
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const total = 5;
+            let done = 0;
+            for (let i = 1; i <= total; i++) {
+                const checkbox = document.getElementById(`check-${i}`);
+                if (checkbox && checkbox.checked) {
+                    done++;
+                }
+            }
+
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            if (progressBar) {
+                progressBar.style.width = `${(done / total) * 100}%`;
+            }
+            if (progressText) {
+                progressText.textContent = `${done}/${total} Selesai`;
+            }
+        }
+
+        // ================= 5. PENGALIH MODE (INTERAKTIF VS WORD) =================
+        function switchMode(mode) {
+            const isInteractive = mode === 'interactive';
+            const tabInteractive = document.getElementById('tab-interactive');
+            const tabWord = document.getElementById('tab-word');
+            const interactiveView = document.getElementById('interactiveView');
+            const wordView = document.getElementById('wordView');
+            const headerExtras = document.getElementById('interactiveHeaderExtras');
+
+            const activeTabClasses = ['bg-white', 'dark:bg-slate-900', 'text-emerald-700', 'dark:text-emerald-400', 'shadow-sm', 'font-bold'];
+            const inactiveTabClasses = ['text-slate-600', 'dark:text-slate-400', 'hover:text-slate-900', 'dark:hover:text-white', 'font-semibold'];
+
+            if (isInteractive) {
+                if (tabInteractive) {
+                    tabInteractive.classList.add(...activeTabClasses);
+                    tabInteractive.classList.remove(...inactiveTabClasses);
+                }
+                if (tabWord) {
+                    tabWord.classList.remove(...activeTabClasses);
+                    tabWord.classList.add(...inactiveTabClasses);
+                }
+                if (interactiveView) interactiveView.classList.remove('hidden');
+                if (wordView) wordView.classList.add('hidden');
+                if (headerExtras) headerExtras.classList.remove('hidden');
+            } else {
+                if (tabWord) {
+                    tabWord.classList.add(...activeTabClasses);
+                    tabWord.classList.remove(...inactiveTabClasses);
+                }
+                if (tabInteractive) {
+                    tabInteractive.classList.remove(...activeTabClasses);
+                    tabInteractive.classList.add(...inactiveTabClasses);
+                }
+                if (wordView) wordView.classList.remove('hidden');
+                if (interactiveView) interactiveView.classList.add('hidden');
+                if (headerExtras) headerExtras.classList.add('hidden');
+            }
+        }
+
+        // ================= 6. TIMER HITUNG MUNDUR PER SESI & VERSI KALAM ILAHI =================
+        const sessionDurations = { 1: 10, 2: 25, 3: 15, 4: 5, 5: 5 };
+        const timers = {};
+
+        function formatTime(totalSeconds) {
+            const mins = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+            const secs = String(totalSeconds % 60).padStart(2, '0');
+            return `${mins}:${secs}`;
+        }
+
+        function toggleTimer(sectionNum, defaultMinutes) {
+            const minsToUse = defaultMinutes || sessionDurations[sectionNum] || 10;
+            const btn = document.getElementById(`timer-btn-${sectionNum}`);
+            if (!btn) return;
+
+            if (!timers[sectionNum]) {
+                timers[sectionNum] = {
+                    remaining: minsToUse * 60,
+                    defaultSeconds: minsToUse * 60,
+                    interval: null,
+                    running: false
+                };
+            }
+
+            const state = timers[sectionNum];
+
+            if (state.running) {
+                // Jeda timer
+                clearInterval(state.interval);
+                state.running = false;
+                btn.classList.remove('bg-emerald-600', 'text-white');
+                btn.classList.add('bg-amber-500', 'text-white');
+                btn.textContent = `⏸ ${formatTime(state.remaining)}`;
+            } else {
+                // Reset jika sudah habis
+                if (state.remaining <= 0) {
+                    state.remaining = state.defaultSeconds;
+                }
+                state.running = true;
+                btn.classList.remove('bg-slate-200', 'dark:bg-slate-700', 'bg-amber-500', 'bg-red-600');
+                btn.classList.add('bg-emerald-600', 'text-white');
+                btn.textContent = `▶ ${formatTime(state.remaining)}`;
+
+                state.interval = setInterval(() => {
+                    state.remaining--;
+                    if (state.remaining <= 0) {
+                        clearInterval(state.interval);
+                        state.running = false;
+                        state.remaining = 0;
+                        btn.classList.remove('bg-emerald-600');
+                        btn.classList.add('bg-red-600', 'text-white');
+                        btn.textContent = '⏰ 00:00';
+                        showToast(`Waktu Sesi ${sectionNum} telah habis!`);
+                    } else {
+                        btn.textContent = `▶ ${formatTime(state.remaining)}`;
+                    }
+                }, 1000);
+            }
+        }
+
+        function switchKalamVersion(version) {
+            const isWithKalam = version === 'with';
+            const btnWith = document.getElementById('ver-with-kalam');
+            const btnWithout = document.getElementById('ver-without-kalam');
+
+            const activeVerClasses = ['bg-emerald-600', 'text-white', 'shadow-sm', 'font-bold'];
+            const inactiveVerClasses = ['text-emerald-800', 'dark:text-emerald-300', 'hover:bg-emerald-100/70', 'dark:hover:bg-emerald-900/40', 'font-semibold'];
+
+            if (isWithKalam) {
+                if (btnWith) {
+                    btnWith.classList.add(...activeVerClasses);
+                    btnWith.classList.remove(...inactiveVerClasses);
+                }
+                if (btnWithout) {
+                    btnWithout.classList.remove(...activeVerClasses);
+                    btnWithout.classList.add(...inactiveVerClasses);
+                }
+            } else {
+                if (btnWithout) {
+                    btnWithout.classList.add(...activeVerClasses);
+                    btnWithout.classList.remove(...inactiveVerClasses);
+                }
+                if (btnWith) {
+                    btnWith.classList.remove(...activeVerClasses);
+                    btnWith.classList.add(...inactiveVerClasses);
+                }
+            }
+
+            // Tampilkan / sembunyikan elemen khusus Kalam Ilahi
+            document.querySelectorAll('.kalam-only').forEach(el => {
+                el.classList.toggle('hidden', !isWithKalam);
+            });
+
+            const tipsNoKalam = document.getElementById('tips-no-kalam');
+            if (tipsNoKalam) {
+                tipsNoKalam.classList.toggle('hidden', isWithKalam);
+            }
+
+            // Perbarui judul & estimasi waktu sesi 1 & 2
+            const navPill1 = document.getElementById('nav-pill-1');
+            const titleSec1 = document.getElementById('title-sec-1');
+            const timeBadge1 = document.getElementById('time-badge-1');
+            const timeBadge2 = document.getElementById('time-badge-2');
+            const wordTitle1 = document.getElementById('word-title-1');
+            const wordTitle2 = document.getElementById('word-title-2');
+
+            if (isWithKalam) {
+                if (navPill1) navPill1.textContent = '1. Pembukaan & Kalam Ilahi';
+                if (titleSec1) titleSec1.textContent = '1. Pembukaan & Kalam Ilahi';
+                if (timeBadge1) timeBadge1.textContent = '10.00 – 10.10 (10 Menit)';
+                if (timeBadge2) timeBadge2.textContent = '10.10 – 10.35 (25 Menit)';
+                if (wordTitle1) wordTitle1.textContent = '1. Pembukaan & Kalam Ilahi (10.00 – 10.10 | 10 Menit)';
+                if (wordTitle2) wordTitle2.textContent = '2. Agenda 1: Sosialisasi Program Semester Genap & Sharing with Parents (10.10 – 10.35 | 25 Menit)';
+                sessionDurations[1] = 10;
+                sessionDurations[2] = 25;
+            } else {
+                if (navPill1) navPill1.textContent = '1. Pembukaan';
+                if (titleSec1) titleSec1.textContent = '1. Pembukaan';
+                if (timeBadge1) timeBadge1.textContent = '10.00 – 10.05 (5 Menit)';
+                if (timeBadge2) timeBadge2.textContent = '10.05 – 10.35 (30 Menit)';
+                if (wordTitle1) wordTitle1.textContent = '1. Pembukaan (10.00 – 10.05 | 5 Menit)';
+                if (wordTitle2) wordTitle2.textContent = '2. Agenda 1: Sosialisasi Program Semester Genap & Sharing with Parents (10.05 – 10.35 | 30 Menit)';
+                sessionDurations[1] = 5;
+                sessionDurations[2] = 30;
+            }
+
+            // Reset timer sesi 1 & 2 jika sedang tidak berjalan
+            [1, 2].forEach(sec => {
+                const btn = document.getElementById(`timer-btn-${sec}`);
+                if (!timers[sec] || !timers[sec].running) {
+                    timers[sec] = {
+                        remaining: sessionDurations[sec] * 60,
+                        defaultSeconds: sessionDurations[sec] * 60,
+                        interval: null,
+                        running: false
+                    };
+                    if (btn) {
+                        btn.classList.remove('bg-emerald-600', 'bg-amber-500', 'bg-red-600', 'text-white');
+                        btn.classList.add('bg-slate-200', 'dark:bg-slate-700');
+                        btn.textContent = `⏱ ${formatTime(sessionDurations[sec] * 60)}`;
+                    }
+                }
+            });
+
+            try {
+                localStorage.setItem('mc_kalam_version', version);
+            } catch (e) {}
+        }
+
+        // ================= 7. SINKRONISASI EDIT NAMA & LOCALSTORAGE =================
+        function initEditableFields() {
+            const editables = document.querySelectorAll('[contenteditable="true"][data-key]');
+            editables.forEach(el => {
+                const key = el.getAttribute('data-key');
+
+                // Pulihkan nilai tersimpan jika ada
+                try {
+                    const saved = localStorage.getItem(`mc_field_${key}`);
+                    if (saved) {
+                        el.textContent = saved;
+                        syncToWord(key, saved);
+                    }
+                } catch (e) {}
+
+                // Dengarkan perubahan teks secara langsung & sinkronkan
+                el.addEventListener('input', () => {
+                    const val = el.textContent;
+                    try {
+                        localStorage.setItem(`mc_field_${key}`, val);
+                    } catch (e) {}
+                    syncToWord(key, val);
+
+                    // Sinkronkan otomatis seluruh field nama Qari/Qariah & Pemateri Humas
+                    if (key.startsWith('qari_')) {
+                        ['qari_name', 'qari_call', 'qari_thanks'].forEach(otherKey => {
+                            if (otherKey !== key) {
+                                const otherEl = document.querySelector(`[contenteditable="true"][data-key="${otherKey}"]`);
+                                if (otherEl) otherEl.textContent = val;
+                                try {
+                                    localStorage.setItem(`mc_field_${otherKey}`, val);
+                                } catch (e) {}
+                                syncToWord(otherKey, val);
+                            }
+                        });
+                    } else if (key.startsWith('humas_')) {
+                        ['humas_name', 'humas_call', 'humas_thanks'].forEach(otherKey => {
+                            if (otherKey !== key) {
+                                const otherEl = document.querySelector(`[contenteditable="true"][data-key="${otherKey}"]`);
+                                if (otherEl) otherEl.textContent = val;
+                                try {
+                                    localStorage.setItem(`mc_field_${otherKey}`, val);
+                                } catch (e) {}
+                                syncToWord(otherKey, val);
+                            }
+                        });
+                        updateHumasBtnState(val);
+                    }
+                });
+            });
+
+            // Sinkronkan status tombol pilihan cepat pemateri Humas saat halaman dimuat
+            try {
+                const savedHumas = localStorage.getItem('mc_field_humas_name');
+                if (savedHumas) updateHumasBtnState(savedHumas);
+            } catch (e) {}
+        }
+
+        // Atur cepat nama pemateri Humas (Mr. Amir / Ms. Wulan / Keduanya) & sinkronkan ke semua bagian
+        function setHumasPresenter(name) {
+            ['humas_name', 'humas_call', 'humas_thanks'].forEach(key => {
+                const el = document.querySelector(`[contenteditable="true"][data-key="${key}"]`);
+                if (el) el.textContent = name;
+                try {
+                    localStorage.setItem(`mc_field_${key}`, name);
+                } catch (e) {}
+                syncToWord(key, name);
+            });
+            updateHumasBtnState(name);
+            showToast(`Pemateri Humas diatur ke ${name}`);
+        }
+
+        // Perbarui tampilan aktif tombol pilihan cepat pemateri Humas
+        function updateHumasBtnState(currentVal) {
+            const activeClasses = ['bg-emerald-600', 'text-white', 'border-emerald-600', 'shadow-sm'];
+            const inactiveClasses = ['bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200', 'border-slate-200', 'dark:border-slate-700', 'hover:border-emerald-400', 'hover:text-emerald-700', 'dark:hover:text-emerald-300'];
+            const normalized = (currentVal || '').trim();
+
+            document.querySelectorAll('.humas-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-humas-btn') === normalized;
+                if (isSelected) {
+                    btn.classList.add(...activeClasses);
+                    btn.classList.remove(...inactiveClasses);
+                } else {
+                    btn.classList.remove(...activeClasses);
+                    btn.classList.add(...inactiveClasses);
+                }
+            });
+        }
+
+        function syncToWord(key, value) {
+            const targets = document.querySelectorAll(`.word-sync[data-sync="${key}"]`);
+            targets.forEach(t => {
+                t.textContent = value;
+            });
+        }
+
+        // ================= 8. SALIN DRAF KE WORD =================
+        function copyWordDraft() {
+            const docEl = document.getElementById('wordDocContent');
+            if (!docEl) return;
+
+            try {
+                const range = document.createRange();
+                range.selectNodeContents(docEl);
+                const selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+
+                const success = document.execCommand('copy');
+                selection.removeAllRanges();
+
+                if (success) {
+                    showToast('✅ Draf tersalin! Siap paste ke Microsoft Word.');
+                } else {
+                    showToast('⚠️ Gagal menyalin otomatis, silakan blok teks secara manual.');
+                }
+            } catch (err) {
+                showToast('⚠️ Terjadi kendala saat menyalin teks.');
+            }
+        }
+
+        // ================= 9. NOTIFIKASI TOAST =================
+        let toastTimeout = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+
+            toast.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        // Jalankan inisialisasi saat halaman siap
+        window.addEventListener('DOMContentLoaded', () => {
+            initEditableFields();
+            updateProgress();
+            try {
+                const savedVersion = localStorage.getItem('mc_kalam_version');
+                if (savedVersion === 'without' || savedVersion === 'with') {
+                    switchKalamVersion(savedVersion);
+                }
+            } catch (e) {}
+        });
+    </script>
+</body>
+</html>
